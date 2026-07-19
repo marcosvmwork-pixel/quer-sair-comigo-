@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite Especial 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow-x:hidden;
+    background:url("fundo.jpg") center/cover no-repeat fixed;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.30);
+    z-index:-1;
+}
+
+.card{
+    width:90%;
+    max-width:550px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(0,0,0,.35);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.tela{display:none; animation:aparecer .5s;}
+.tela.ativa{display:block;}
+
+@keyframes aparecer{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1,h2{margin-bottom:20px;}
+p{margin-bottom:20px;}
+
+button{
+    border:none;
+    padding:12px 22px;
+    border-radius:15px;
+    margin:6px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{transform:scale(1.06);}
+
+.botao-rosa{
+    background:#ff4f8b;
+    color:white;
+}
+
+.botao-branco{
+    background:white;
+    color:#ff4f8b;
+}
+
+.opcoes button{
+    background:rgba(255,255,255,.18);
+    color:white;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:12px;
+}
+
+#emoji1,#emoji2,#emoji3{
+    display:block;
+    margin:0 auto 20px;
+    animation:flutuar 2s ease-in-out infinite;
+}
+
+#emoji1{width:140px;}
+#emoji2{width:120px;}
+#emoji3{width:180px;}
+
+@keyframes flutuar{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+#resultado{
+    line-height:2;
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <section id="tela1" class="tela ativa">
+        <img src="emoji1.png" id="emoji1" alt="Emoji fofo">
+
+        <h1>💌 Convite Especial 💌</h1>
+        <p>Você aceitaria sair comigo?</p>
+
+        <button class="botao-rosa" id="sim">💖 Sim</button>
+        <button class="botao-branco" id="nao">🙈 Não</button>
+    </section>
+
+    <section id="tela2" class="tela">
+        <img src="emoji2.png" id="emoji2" alt="Emoji feliz">
+
+        <h2>📅 Quando está livre?</h2>
+
+        <input type="date" id="data">
+        <input type="time" id="hora">
+
+        <button class="botao-rosa" id="proximo">
+            Próximo ➜
+        </button>
+    </section>
+
+    <section id="tela3" class="tela">
+        <h2>🍴 O que está afim?</h2>
+
+        <div class="opcoes">
+            <button onclick="escolherComida('🍔 Hambúrguer')">🍔 Hambúrguer</button>
+            <button onclick="escolherComida('🍣 Sushi')">🍣 Sushi</button>
+            <button onclick="escolherComida('🍝 Massa')">🍝 Massa</button>
+            <button onclick="escolherComida('🌮 Tacos')">🌮 Tacos</button>
+            <button onclick="escolherComida('🍕 Pizza')">🍕 Pizza</button>
+        </div>
+    </section>
+
+    <section id="tela4" class="tela">
+        <h2>✨ Qual é a vibe?</h2>
+
+        <div class="opcoes">
+            <button onclick="escolherVibe('⛳ Golfe')">⛳ Golfe</button>
+            <button onclick="escolherVibe('🚶 Caminhada')">🚶 Caminhada</button>
+            <button onclick="escolherVibe('🎬 Cinema')">🎬 Cinema</button>
+            <button onclick="escolherVibe('💃 Dança')">💃 Dança</button>
+            <button onclick="escolherVibe('🌳 Parque')">🌳 Parque</button>
+            <button onclick="escolherVibe('🏖️ Praia')">🏖️ Praia</button>
+        </div>
+    </section>
+
+    <section id="tela5" class="tela">
+
+        <img src="pinguim.png" id="emoji3" alt="Pinguim">
+
+        <h1>💕 Nosso Encontro 💕</h1>
+
+        <div id="resultado"></div>
+
+        <h2>💌 Encontro marcado!</h2>
+        <p>Mal posso esperar pelo nosso encontro! 💖</p>
+
+    </section>
+
+</div>
+
+<script>
+let comida = "";
+let vibe = "";
+
+function trocarTela(atual, proxima){
+    document.getElementById(atual).classList.remove("ativa");
+    document.getElementById(proxima).classList.add("ativa");
+}
+
+document.getElementById("sim").onclick = () => {
+    trocarTela("tela1","tela2");
+};
+
+const nao = document.getElementById("nao");
+
+nao.addEventListener("mouseover", () => {
+    const card = document.querySelector(".card");
+    const largura = card.clientWidth - nao.offsetWidth - 30;
+    const altura = card.clientHeight - nao.offsetHeight - 30;
+
+    nao.style.position = "absolute";
+    nao.style.left = Math.random() * largura + "px";
+    nao.style.top = Math.random() * altura + "px";
+});
+
+document.getElementById("proximo").onclick = () => {
+    const data = document.getElementById("data").value;
+    const hora = document.getElementById("hora").value;
+
+    if(!data || !hora){
+        alert("Escolha uma data e um horário.");
+        return;
+    }
+
+    trocarTela("tela2","tela3");
+};
+
+function escolherComida(opcao){
+    comida = opcao;
+    trocarTela("tela3","tela4");
+}
+
+function escolherVibe(opcao){
+    vibe = opcao;
+
+    const data = document.getElementById("data").value;
+    const hora = document.getElementById("hora").value;
+
+    document.getElementById("resultado").innerHTML = `
+        📅 <b>Data:</b> ${data}<br>
+        ⏰ <b>Horário:</b> ${hora}<br>
+        🍴 <b>Comida:</b> ${comida}<br>
+        ✨ <b>Vibe:</b> ${vibe}
+    `;
+
+    trocarTela("tela4","tela5");
+}
+</script>
+
+</body>
+</html>
